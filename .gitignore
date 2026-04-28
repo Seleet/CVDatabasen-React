@@ -1,0 +1,11 @@
+﻿bin/
+obj/
+.vs/
+*.user
+*.suo
+*.zip
+*.pdf
+wwwroot/uploads/
+publish/
+appsettings-backup.json
+.~lock.*

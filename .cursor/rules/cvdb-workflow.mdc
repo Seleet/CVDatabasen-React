@@ -1,0 +1,25 @@
+---
+description: CvDb workflow and deployment guardrails
+alwaysApply: true
+---
+
+# CvDb Workflow Rule
+
+- Use `tutorialCvDb.md` as the source of truth for setup, deploy, and troubleshooting.
+- Keep responses in Swedish unless the user explicitly asks for English.
+- Prefer practical, copy-paste ready PowerShell commands for Azure and local steps.
+- When deploying API from Windows, package publish output with `tar` (not `Compress-Archive`) to avoid broken path separators in zip files.
+- Before suggesting large changes, keep the user moving with the shortest safe next step.
+
+# Project-specific Guardrails
+
+- API runtime: `CvDb.Api` is backend-only; root `/` may return 404 and that is expected.
+- Frontend runtime: `CvDb.Web` is static website hosted on Storage; API calls must target App Service base URL.
+- Keep CORS aligned with both local frontend (`http://localhost:5173`) and deployed frontend origin.
+- For Azure SQL changes, ensure migrations are applied before runtime testing.
+- For Blob download links, verify storage public access/RBAC settings based on chosen security model.
+
+# Session Continuity
+
+- If the user asks "what's next", continue from current Azure/live status instead of restarting from scratch.
+- Summarize current state briefly, then provide one clear recommended next action.

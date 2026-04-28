@@ -1,0 +1,50 @@
+@CvDb.Api_HostAddress = http://localhost:5243
+@cvId = 1
+
+# Upload CV (multipart/form-data)
+###
+POST {{CvDb.Api_HostAddress}}/api/cv/upload
+Content-Type: multipart/form-data; boundary=----CvBoundary
+
+------CvBoundary
+Content-Disposition: form-data; name="FirstName"
+
+Anna
+------CvBoundary
+Content-Disposition: form-data; name="LastName"
+
+Andersson
+------CvBoundary
+Content-Disposition: form-data; name="Email"
+
+anna@example.com
+------CvBoundary
+Content-Disposition: form-data; name="Phone"
+
+0701234567
+------CvBoundary
+Content-Disposition: form-data; name="Skills"
+
+azure,c#,react
+------CvBoundary
+Content-Disposition: form-data; name="CvFile"; filename="dummy-cv.txt"
+Content-Type: text/plain
+
+Detta ar ett dummy-cv for lokal test.
+------CvBoundary--
+
+###
+
+# Search candidates by skills (all skills must match)
+###
+GET {{CvDb.Api_HostAddress}}/api/cv/search?skills=azure,c%23
+Accept: application/json
+
+###
+
+# Get candidate by id
+###
+GET {{CvDb.Api_HostAddress}}/api/cv/{{cvId}}
+Accept: application/json
+
+###
